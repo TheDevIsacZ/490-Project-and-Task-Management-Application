@@ -60,8 +60,16 @@ tests, architecture decisions, and future changes can refer to it.
 
 | ID | Requirement | Priority | Acceptance criteria |
 | --- | --- | --- | --- |
-| FR-001 | The system shall [perform an observable behavior] when [condition]. | Must | Given [context], when [action], then [result]. |
-| FR-002 | The system shall [perform another observable behavior]. | Should | [Measurable evidence that the requirement is met] |
+| FR-01 | A player can create a character build with a required name and an optional game and description. | Must | Submitting `Strength Build` as the name with the game and description blank creates that build. Submitting a build with a blank name produces a validation error. |
+| FR-02 | A player can view a list of their saved character builds. | Must | After a player saves `Strength Build` and `Dexterity Build`, the saved builds list includes both builds. |
+| FR-03 | A player can add a task with a title to a selected build. | Must | Adding `Obtain a sword` to `Strength Build` makes the task appear only in that build’s task list. |
+| FR-04 | A player can set or change a task’s priority (Low, Medium, or High) and its optional personal due date. | Must | After setting a task to High with a due date, reopening the task shows both saved values. Changing the priority to Medium and setting a different date displays the new values. A task can also be saved with the due date blank. |
+| FR-05 | A player can change a task’s status to To Do, In Progress, or Complete. | Must | After saving each allowed status in turn and reopening the task, the task shows the most recently saved status. |
+| FR-06 | A player can view progress for a selected build as the number of its tasks marked Complete out of its total number of tasks. | Must | A build with one completed task and two open tasks shows `1 of 3` complete. Marking a second task Complete changes the summary to `2 of 3`. |
+| FR-07 | A player can edit the name, game, or description of a saved build. | Must | After changing the name, game, and description of a saved build, reopening that build shows all three updated values. |
+| FR-08 | A player can edit the title of a saved task. | Must | Renaming `Obtain a sword` to `Upgrade a sword` updates the title on the same task in the build’s task list. |
+| FR-09 | A player can open a saved build and view its details and the tasks assigned to that build. | Must | Given two builds with different tasks, opening one shows its saved details and only its assigned tasks. |
+| FR-10 | A player can save an optional image link for a build and see that link when viewing the build’s details. | Could | After saving an image link, opening the build shows the saved link. A build can also be saved with the link blank. |
 
 Priority should be one of **Must**, **Should**, **Could**, or **Won't for this
 release**.

@@ -52,3 +52,28 @@ For each substantial AI-assisted change, record:
 - **Limitations and follow-up:** Students must create and explain their own ORM
   entities, relationships, constraints, validation schemas, and persistence
   behavior. The starter does not yet provide schema migrations.
+
+## 2026-12-20 — BuildCraft theme and scope review
+
+- **Goal and context** — I asked Codex to review BuildCraft, my RPG character
+  build planner, for a five-week individual Python/FastAPI project. My prompt
+  asked for unclear scope, missing core requirements, delivery risks, and
+  suggested improvements. I asked Codex to leave the files untouched during the
+  review.
+- **AI assistance** — Codex recommended a local, single-user release with manual
+  data entry and an interactive API demo. It identified task removal as a gap
+  because players may change their build plans. It also recommended adding
+  formal requirements for Gear, Stat, and Skill categories and for the Ready
+  to Play indicator, with acceptance criteria for empty builds, optional tasks,
+  and reopening a completed required task. Other gaps included persistence across
+  restarts, task defaults, and validation for invalid input and unknown builds.
+- **Review decisions** — This entry records the feedback for consideration.
+  Feature scope and acceptance criteria are still open.
+- **Verification** — Codex compared the proposal, requirements, and backlog with
+  the starter code and existing tests. Verification was a read-only document and
+  source review.
+- **Limitations and follow-up** — Confirm that the course rubric accepts an
+  interactive API demo. The suggested schedule starts with saving and loading one
+  build and task in week one, with an automated test in CI. It leaves week five
+  for fixes, setup instructions, and demo rehearsal. Drop the optional image
+  link first if the schedule slips.
