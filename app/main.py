@@ -1,9 +1,23 @@
 """FastAPI application entry point."""
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
+from app.api.builds import router as builds_router
+from app.database.connection import initialize_schema
 
-app = FastAPI(title="COMP 490 Software Engineering Project")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Create the database schema before accepting requests."""
+    initialize_schema()
+    yield
+
+
+app = FastAPI(title="COMP 490 Software Engineering Project", lifespan=lifespan)
+app.include_router(builds_router)
 
 
 @app.get("/")

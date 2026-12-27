@@ -44,6 +44,11 @@ class Base(DeclarativeBase):
     """Base class for project-specific SQLAlchemy ORM models."""
 
 
+def initialize_schema() -> None:
+    """Create the tables registered with the ORM if they are missing."""
+    Base.metadata.create_all(bind=engine)
+
+
 def get_db() -> Generator[Session, None, None]:
     """Yield a database session and close it after the request finishes."""
     with SessionLocal() as session:
