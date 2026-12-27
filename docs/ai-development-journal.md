@@ -77,3 +77,55 @@ For each substantial AI-assisted change, record:
   build and task in week one, with an automated test in CI. It leaves week five
   for fixes, setup instructions, and demo rehearsal. Drop the optional image
   link first if the schedule slips.
+
+## 2026-12-27 — Journal Entry 2 · BuildCraft P2
+
+### Goal and Codex interactions
+
+I asked Codex to review the requirements for unclear behavior, missing
+assumptions, inconsistencies, and implementation concerns. I then asked for
+a repository-wide implementation plan before authorizing the prototype.
+The goal was to save a character build and find it after restarting the app.
+
+Codex documented the request flow and three-entity design, then added the
+Build model, Pydantic schemas, service, FastAPI routes, and tests. The
+prototype reuses the starter’s SQLAlchemy session setup. A follow-up review
+identified missing nonfunctional requirements and a missing requirement for
+task categories. The revised [SRS](requirements.md) and [backlog](backlog.md)
+now include both.
+
+### Decisions
+
+- I kept P2 focused on FR-01 and FR-02. I deferred task defaults and the
+  zero-task progress display to P3, when those decisions affect the player.
+- I kept the P2 API description short. The saved ID and fields, validation
+  error, and list response are enough to check the current workflow.
+- The [ERD](architecture.md#41-entity-relationship-diagram) includes Build,
+  BuildTask, and TaskCategory. A shared category lets tasks in different
+  builds use the same Gear, Stat, or Skill label. FR-11 is optional for
+  Module 4. The P2 database implements Build alone.
+
+### Verification evidence
+
+The four starter tests passed before implementation. Codex ran the expanded
+suite and exercised the API over local HTTP with an isolated SQLite file.
+
+| Check | Observed result |
+| --- | --- |
+| Create and list | The initial list was empty. Three creates returned HTTP 201. The list showed Strength Build (ID 1), Dexterity Build (ID 2), and a second Strength Build (ID 3). |
+| Restart | The first Uvicorn process stopped. A second process opened the same file. All three IDs and every saved field matched the earlier list. |
+| Invalid requests | Missing, null, empty, whitespace-only, and numeric names each returned HTTP 422. The list still contained the same three records and `/health` returned HTTP 200. |
+| Automated tests | All 7 tests passed on Windows with Python 3.14.3 and in a fresh Python 3.12.12 environment using `requirements.txt`. Both runs reported one Starlette warning about the test client’s use of HTTPX. |
+| Interactive docs | The `/docs` page and `/openapi.json` responded successfully. The schema showed both build operations. Browser access was unavailable for the [Swagger UI walkthrough](architecture.md#81-swagger-ui-walkthrough). |
+
+### Module 2 reflection
+
+Saving two builds with the same name made the purpose of the generated ID
+clear. A list showing “Strength Build” after a restart could refer to either
+record. Comparing the IDs and every saved field after a second server process
+opened the file gave a stronger test of persistence.
+
+The same idea applies to P3. Two characters might both have a task called
+“Obtain a sword.” A useful test will complete one task and check that only
+its own build’s progress changes. That test follows directly from the
+`build_id` relationship in the design.
